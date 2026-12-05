@@ -1,0 +1,706 @@
+﻿
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #f1f5f9;
+  background: #08111f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #08111f;
+}
+
+::selection {
+  background: #0d9488;
+  color: white;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.container-main {
+  width: min(1160px, 90%);
+  margin-inline: auto;
+}
+
+/* Project Modal Scrollbar */
+.project-modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #0d9488 #101e30;
+  overscroll-behavior: contain;
+}
+
+.project-modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.project-modal-scroll::-webkit-scrollbar-track {
+  background: #101e30;
+  border-radius: 999px;
+}
+
+.project-modal-scroll::-webkit-scrollbar-thumb {
+  background: #0d9488;
+  border-radius: 999px;
+}
+
+.project-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #2dd4bf;
+}
+
+/* Global Paragraph Alignment */
+main p {
+  text-align: left;
+  text-justify: inter-word;
+  text-align-last: auto;
+  overflow-wrap: break-word;
+}
+
+/* Preserve explicit text alignment */
+main p.text-center {
+  text-align: center;
+}
+
+main p.text-right {
+  text-align: right;
+}
+
+main p.text-left {
+  text-align: left;
+}
+
+/* Improved Paragraph Typography */
+main p:not(.text-center):not(.text-right):not(.text-left) {
+  text-wrap: pretty;
+  text-justify: inter-word;
+  hyphens: none;
+  word-spacing: normal;
+  overflow-wrap: break-word;
+}
+
+/* Avoid excessive spacing on narrow mobile screens */
+@media (max-width: 640px) {
+  main p:not(.text-center):not(.text-right):not(.text-left) {
+    text-align: left;
+  }
+}
+
+/* National Cadet Corps - Premium Logo Glow */
+
+.ncc-premium-logo {
+    animation: nccGoldenGlow 6s ease-in-out infinite;
+}
+
+@keyframes nccGoldenGlow {
+    0%, 100% {
+        box-shadow: 0 0 6px rgba(250, 204, 21, 0.08);
+        border-color: rgba(250, 204, 21, 0.25);
+    }
+
+    20% {
+        box-shadow:
+            0 0 18px rgba(250, 204, 21, 0.30),
+            0 0 36px rgba(250, 204, 21, 0.12);
+
+        border-color: rgba(250, 204, 21, 0.65);
+    }
+
+    45% {
+        box-shadow: 0 0 6px rgba(250, 204, 21, 0.08);
+        border-color: rgba(250, 204, 21, 0.25);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ncc-premium-logo {
+        animation: none;
+    }
+}
+
+
+/* Academic Foundation - Premium Institutional Logos */
+
+.academic-premium-logo {
+    isolation: isolate;
+    border: 1px solid rgba(45, 212, 191, 0.12);
+    animation: academicLogoGlow 7s ease-in-out infinite;
+}
+
+.academic-premium-logo::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.42),
+        transparent
+    );
+
+    transform: translateX(-180%) skewX(-15deg);
+
+    animation: academicLogoShine 7s ease-in-out infinite;
+}
+
+@keyframes academicLogoGlow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(45, 212, 191, 0.05);
+        border-color: rgba(45, 212, 191, 0.12);
+    }
+
+    20% {
+        box-shadow:
+            0 0 18px rgba(45, 212, 191, 0.28),
+            0 0 30px rgba(45, 212, 191, 0.12);
+
+        border-color: rgba(45, 212, 191, 0.45);
+    }
+
+    45% {
+        box-shadow: 0 0 5px rgba(45, 212, 191, 0.05);
+        border-color: rgba(45, 212, 191, 0.12);
+    }
+}
+
+@keyframes academicLogoShine {
+    0% {
+        transform: translateX(-180%) skewX(-15deg);
+    }
+
+    22%, 100% {
+        transform: translateX(350%) skewX(-15deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .academic-premium-logo {
+        animation: none;
+    }
+
+    .academic-premium-logo::after {
+        display: none;
+        animation: none;
+    }
+}
+
+
+/* Hero LinkedIn - Dynamic Motion Animation */
+
+.hero-linkedin-connect {
+    overflow: visible;
+    animation: premiumLinkedInGlow 3.5s ease-in-out infinite;
+}
+
+.hero-linkedin-icon {
+    transform-origin: center;
+    animation: premiumLinkedInMotion 3.5s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes premiumLinkedInMotion {
+
+    0%, 60%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    65% {
+        transform: translateY(-5px) rotate(-10deg) scale(1.12);
+    }
+
+    70% {
+        transform: translateY(-5px) rotate(10deg) scale(1.12);
+    }
+
+    75% {
+        transform: translateY(-3px) rotate(-7deg) scale(1.08);
+    }
+
+    80% {
+        transform: translateY(-2px) rotate(5deg) scale(1.04);
+    }
+
+    85% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes premiumLinkedInGlow {
+
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(10, 102, 194, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 18px rgba(10, 102, 194, 0.40),
+            0 0 30px rgba(10, 102, 194, 0.15);
+    }
+}
+
+/* Disable older sweep to prevent overflow */
+
+.hero-linkedin-connect::after {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-linkedin-connect,
+    .hero-linkedin-icon {
+        animation: none;
+        transition: none;
+        will-change: auto;
+    }
+}
+
+
+
+/* Academic Foundation Text Alignment */
+
+#education p:not(.text-left):not(.text-center):not(.text-right) {
+    text-align: justify;
+    hyphens: none;
+    word-break: normal;
+    overflow-wrap: normal;
+    text-wrap: pretty;
+}
+
+/* Improve readability on smaller screens */
+
+@media (max-width: 640px) {
+    #education p:not(.text-left):not(.text-center):not(.text-right) {
+        text-align: left;
+    }
+}
+
+
+/* Premium Skills Category Cards */
+
+.premium-skill-card {
+    isolation: isolate;
+
+    background: linear-gradient(
+        145deg,
+        rgba(var(--skill-rgb), 0.055),
+        rgba(20, 43, 73, 0.45) 48%,
+        rgba(8, 17, 31, 0.55)
+    );
+
+    border-color: rgba(var(--skill-rgb), 0.18);
+
+    transition:
+        border-color 350ms ease,
+        box-shadow 350ms ease,
+        translate 350ms ease;
+}
+
+.premium-skill-card:hover {
+    translate: 0 -5px;
+
+    border-color: rgba(var(--skill-rgb), 0.55);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.18),
+        0 0 24px rgba(var(--skill-rgb), 0.08);
+}
+
+.premium-skill-background {
+    z-index: -1;
+
+    background: radial-gradient(
+        ellipse at top right,
+        rgba(var(--skill-rgb), 0.09),
+        transparent 58%
+    );
+}
+
+.premium-skill-icon {
+    color: var(--skill-accent);
+
+    background: rgba(var(--skill-rgb), 0.10);
+
+    border: 1px solid rgba(var(--skill-rgb), 0.18);
+
+    box-shadow:
+        0 0 18px rgba(var(--skill-rgb), 0.08);
+
+    transition:
+        transform 350ms ease,
+        box-shadow 350ms ease;
+}
+
+.premium-skill-card:hover .premium-skill-icon {
+    transform: translateY(-3px) scale(1.08);
+
+    box-shadow:
+        0 0 25px rgba(var(--skill-rgb), 0.25);
+}
+
+.premium-skill-line {
+    background: var(--skill-accent);
+    opacity: 0.7;
+
+    transition: width 350ms ease;
+}
+
+.premium-skill-card:hover .premium-skill-line {
+    width: 80px;
+}
+
+.premium-skill-tag {
+    color: var(--skill-accent);
+
+    background: rgba(var(--skill-rgb), 0.055);
+
+    border: 1px solid rgba(var(--skill-rgb), 0.15);
+
+    transition:
+        background 250ms ease,
+        border-color 250ms ease,
+        translate 250ms ease;
+}
+
+.premium-skill-tag:hover {
+    translate: 0 -2px;
+
+    background: rgba(var(--skill-rgb), 0.13);
+
+    border-color: rgba(var(--skill-rgb), 0.45);
+}
+
+#skills p {
+    text-align: left;
+    hyphens: none;
+    word-break: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .premium-skill-card,
+    .premium-skill-icon,
+    .premium-skill-line,
+    .premium-skill-tag {
+        transition: none;
+    }
+
+    .premium-skill-card:hover,
+    .premium-skill-tag:hover {
+        translate: none;
+    }
+
+    .premium-skill-card:hover .premium-skill-icon {
+        transform: none;
+    }
+}
+
+
+/* Premium Contact Information Cards */
+
+.premium-contact-card {
+    isolation: isolate;
+
+    background: linear-gradient(
+        125deg,
+        rgba(45, 212, 191, 0.045),
+        rgba(20, 43, 73, 0.45) 55%,
+        rgba(8, 17, 31, 0.65)
+    );
+
+    border-color: rgba(45, 212, 191, 0.15);
+
+    transition:
+        border-color 350ms ease,
+        box-shadow 350ms ease,
+        translate 350ms ease;
+}
+
+/* Card hover and keyboard focus */
+
+.premium-contact-card:hover,
+.premium-contact-card:focus-visible {
+
+    translate: 0 -4px;
+
+    border-color: rgba(45, 212, 191, 0.55);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18),
+        0 0 24px rgba(45, 212, 191, 0.09);
+}
+
+.premium-contact-card:focus-visible {
+    outline: 2px solid #2dd4bf;
+    outline-offset: 3px;
+}
+
+/* Icon and brand logo container */
+
+.premium-contact-icon {
+    color: #2dd4bf;
+
+    background: rgba(45, 212, 191, 0.09);
+
+    border: 1px solid rgba(45, 212, 191, 0.18);
+
+    box-shadow:
+        0 0 12px rgba(45, 212, 191, 0.06);
+
+    transition:
+        transform 350ms ease,
+        box-shadow 350ms ease,
+        background 350ms ease;
+}
+
+.premium-contact-card:hover .premium-contact-icon,
+.premium-contact-card:focus-visible .premium-contact-icon {
+
+    transform:
+        translateY(-2px)
+        rotate(-7deg)
+        scale(1.08);
+
+    background: rgba(45, 212, 191, 0.15);
+
+    box-shadow:
+        0 0 20px rgba(45, 212, 191, 0.20);
+}
+
+/* Contact title */
+
+.premium-contact-title {
+    transition: color 300ms ease;
+}
+
+.premium-contact-card:hover .premium-contact-title,
+.premium-contact-card:focus-visible .premium-contact-title {
+    color: #2dd4bf;
+}
+
+/* Contact information */
+
+#contact .premium-contact-value {
+    text-align: left;
+    hyphens: none;
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Link arrow animation */
+
+.premium-contact-arrow {
+    opacity: 0.65;
+
+    transition:
+        transform 300ms ease,
+        opacity 300ms ease;
+}
+
+.premium-contact-card:hover .premium-contact-arrow,
+.premium-contact-card:focus-visible .premium-contact-arrow {
+    transform: translate(3px, -3px);
+    opacity: 1;
+}
+
+/* Animated bottom accent line */
+
+.premium-contact-card::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #2dd4bf,
+        transparent
+    );
+
+    pointer-events: none;
+
+    transition: width 450ms ease;
+}
+
+.premium-contact-card:hover::after,
+.premium-contact-card:focus-visible::after {
+    width: 100%;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .premium-contact-card,
+    .premium-contact-icon,
+    .premium-contact-title,
+    .premium-contact-arrow,
+    .premium-contact-card::after {
+        transition: none;
+    }
+
+    .premium-contact-card:hover,
+    .premium-contact-card:focus-visible {
+        translate: none;
+    }
+
+    .premium-contact-card:hover .premium-contact-icon,
+    .premium-contact-card:focus-visible .premium-contact-icon,
+    .premium-contact-card:hover .premium-contact-arrow,
+    .premium-contact-card:focus-visible .premium-contact-arrow {
+        transform: none;
+    }
+}
+
+
+/* Premium Academic Discipline Icons */
+
+#education .academic-discipline-icon {
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.06);
+
+    transition:
+        transform 350ms ease,
+        box-shadow 350ms ease,
+        border-color 350ms ease,
+        background 350ms ease;
+}
+
+#education div:has(> .academic-discipline-icon) {
+    transition:
+        translate 350ms ease,
+        border-color 350ms ease,
+        box-shadow 350ms ease;
+}
+
+#education div:has(> .academic-discipline-icon):hover {
+    translate: 0 -3px;
+    border-color: rgba(45, 212, 191, 0.40);
+    box-shadow: 0 0 18px rgba(45, 212, 191, 0.08);
+}
+
+#education div:has(> .academic-discipline-icon):hover
+.academic-discipline-icon {
+    transform: translateY(-2px) scale(1.10) rotate(-5deg);
+
+    background: rgba(45, 212, 191, 0.15);
+
+    border-color: rgba(45, 212, 191, 0.45);
+
+    box-shadow: 0 0 20px rgba(45, 212, 191, 0.20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #education .academic-discipline-icon,
+    #education div:has(> .academic-discipline-icon) {
+        transition: none;
+    }
+
+    #education div:has(> .academic-discipline-icon):hover {
+        translate: none;
+    }
+
+    #education div:has(> .academic-discipline-icon):hover
+    .academic-discipline-icon {
+        transform: none;
+    }
+}
+
+
+/* Premium Hero Name Outline Animation */
+
+.premium-name-word {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.premium-name-outline {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+}
+
+.premium-name-base-stroke {
+    fill: none;
+    stroke: rgba(45, 212, 191, 0.35);
+    stroke-width: 0.5px;
+}
+
+.premium-name-trace {
+    fill: none;
+
+    stroke: #99f6e4;
+    stroke-width: 1.2px;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 20 80;
+    stroke-dashoffset: 0;
+
+    filter:
+        drop-shadow(0 0 2px #2dd4bf)
+        drop-shadow(0 0 5px rgba(45, 212, 191, 0.55));
+
+    animation:
+        premiumNameOutlineFlow 6s linear infinite;
+}
+
+.premium-name-trace-delay {
+    animation-delay: -3s;
+}
+
+@keyframes premiumNameOutlineFlow {
+
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -200;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .premium-name-trace {
+        animation: none;
+        opacity: 0;
+    }
+}
+
