@@ -1,4 +1,4 @@
-﻿
+
 import { motion } from "framer-motion";
 import {
   ArrowDown,
@@ -6,6 +6,7 @@ import {
   BarChart3,
   Database,
   TrendingUp,
+  Download,
 } from "lucide-react";
 
 const container = {
@@ -188,7 +189,18 @@ export default function Hero() {
   />
 
 </a>
-          </motion.div>
+          
+            <a
+              href="/Romen_Malinda_Fernando_CV.pdf"
+              download="Romen_Malinda_Fernando_CV.pdf"
+              className="inline-flex items-center gap-2 rounded-full border border-teal-400/50 bg-teal-500/10 px-7 py-3.5 font-semibold text-teal-300 transition duration-300 hover:-translate-y-1 hover:bg-teal-500/20 hover:border-teal-300"
+            >
+              <Download size={19} />
+              Download CV
+            </a>
+
+            
+</motion.div>
 
           
         </motion.div>
@@ -235,6 +247,7 @@ export default function Hero() {
     </section>
   );
 }
+
 
 
 
